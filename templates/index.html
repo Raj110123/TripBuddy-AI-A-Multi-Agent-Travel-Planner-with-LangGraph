@@ -1,129 +1,358 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>TripMate AI</title>
-
-    <link rel="stylesheet" href="/static/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>TripMate — Your personal travel assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
-
 <body>
+  <svg class="icon-library" aria-hidden="true" focusable="false">
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"></path>
+      <path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"></path>
+    </symbol>
+    <symbol id="icon-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8 4.8-2.2Z"></path>
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z"></path>
+    </symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24">
+      <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2 1-4.5a7.5 7.5 0 1 1 16-5Z"></path>
+      <path d="M8 11h.01M12 11h.01M16 11h.01"></path>
+    </symbol>
+    <symbol id="icon-bag" viewBox="0 0 24 24">
+      <path d="M5 8h14l1 13H4L5 8Z"></path>
+      <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3"></circle>
+      <path d="M3 20v-1a6 6 0 0 1 12 0v1H3ZM16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 4.6V20h-3"></path>
+    </symbol>
+    <symbol id="icon-explore" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8 4.8-2.2Z"></path>
+    </symbol>
+    <symbol id="icon-bookmark" viewBox="0 0 24 24">
+      <path d="M6 4h12v17l-6-4-6 4V4Z"></path>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"></path>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M12 19V5M6 11l6-6 6 6"></path>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"></path>
+    </symbol>
+    <symbol id="icon-bed" viewBox="0 0 24 24">
+      <path d="M3 18V6M3 15h18v6M3 10h18a2 2 0 0 1 2 2v3M7 10V7h5v3"></path>
+    </symbol>
+    <symbol id="icon-plane" viewBox="0 0 24 24">
+      <path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"></path>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+    </symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24">
+      <path d="M4 5h15a2 2 0 0 1 2 2v13H5a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1Z"></path>
+      <path d="M3 8h15a2 2 0 0 1 2 2v3h-5a2 2 0 0 1 0-4h5M16 11h.01"></path>
+    </symbol>
+  </svg>
 
-    <div class="page-bg">
-        <div class="gradient-circle circle-1"></div>
-        <div class="gradient-circle circle-2"></div>
-        <div class="gradient-circle circle-3"></div>
-    </div>
+  <section id="landingView" class="landing-view">
+    <header class="landing-nav">
+      <a class="landing-brand" href="/" data-view="landing" aria-label="TripMate home">
+        <span class="landing-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+            <path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+        <span>TripMate<span class="wordmark-period">.</span></span>
+      </a>
+      <button class="landing-nav-cta" type="button" data-view="chat">
+        Talk to Travel Agent
+        <span class="landing-nav-arrow" aria-hidden="true">↗</span>
+      </button>
+    </header>
 
-    <main class="app-container">
-
-        <section class="hero-section">
-            <div class="badge">
-                ✈️ TripMate AI — A Multi-Agent Travel Planner with LangGraph
-            </div>
-
-            <h1>
-                Plan Your Perfect Trip with AI
-            </h1>
-
-            <p>
-                Search flights, discover hotels, and generate a complete travel itinerary using a multi-agent LangGraph system.
-            </p>
-        </section>
-
-        <section class="planner-card">
-
-            <div class="card-header">
-                <div>
-                    <h2>Where do you want to go?</h2>
-                    <p>
-                        Example: Plan a complete 7 days Japan trip from Bangladesh under 2 lakhs.
-                    </p>
-                </div>
-
-                <div class="status-pill">
-                    <span class="status-dot"></span>
-                    Online
-                </div>
-            </div>
-
-            <div class="input-area">
-                <textarea
-                    id="userInput"
-                    placeholder="Plan a complete 7 days Japan trip including flights, hotels and sightseeing under 2 lakhs..."
-                ></textarea>
-
-                <button id="sendBtn" onclick="sendMessage()">
-                    <span id="btnText">Generate Plan</span>
-                    <span id="btnLoader" class="loader hidden"></span>
-                </button>
-            </div>
-
-            <div class="quick-prompts">
-                <button onclick="setPrompt('Plan a complete 7 days Japan trip from Bangladesh including flights, hotels and sightseeing under 2 lakhs.')">
-                    Japan Trip
-                </button>
-
-                <button onclick="setPrompt('Plan a 5 days Dubai trip from Dhaka with flights, hotels and sightseeing.')">
-                    Dubai Trip
-                </button>
-
-                <button onclick="setPrompt('Plan a 7 days Thailand trip from Bangladesh with budget hotels and sightseeing.')">
-                    Thailand Trip
-                </button>
-
-                <button onclick="setPrompt('Give me all country flight info.')">
-                    Global Flights
-                </button>
-            </div>
-
-        </section>
-
-        <section id="resultSection" class="result-section hidden">
-
-            <div class="result-header">
-                <div>
-                    <h2>Your AI Travel Plan</h2>
-                    <p id="threadInfo">Thread ID: -</p>
-                </div>
-
-                <div class="result-actions">
-                    <button class="copy-btn" onclick="copyResult()">
-                        Copy
-                    </button>
-
-                    <button class="download-btn" onclick="downloadPDF()">
-                        Download PDF
-                    </button>
-                </div>
-            </div>
-
-            <div id="pdfContent" class="pdf-content">
-                <h1 class="pdf-title">AI Travel Plan</h1>
-                <div id="resultBox" class="result-box"></div>
-            </div>
-
-        </section>
-
-        <section id="errorBox" class="error-box hidden"></section>
-
+    <main class="landing-main">
+      <div class="landing-orbit orbit-one" aria-hidden="true"></div>
+      <div class="landing-orbit orbit-two" aria-hidden="true"></div>
+      <section class="landing-hero">
+        <p class="landing-eyebrow"><span></span> TRAVEL, THOUGHTFULLY PLANNED</p>
+        <h1>Travel that<br><span>gets you.</span></h1>
+        <p class="landing-copy">The right places, the right pace, and a trip that feels like yours.</p>
+        <button class="landing-hero-cta" type="button" data-view="chat">
+          <span class="landing-cta-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"></circle>
+              <path d="m15.4 8.6-2.1 4.7-4.7 2.1 2.1-4.7 4.7-2.1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          Talk to Travel Agent
+          <span class="landing-cta-arrow" aria-hidden="true">→</span>
+        </button>
+      </section>
+      <div class="landing-footer-note"><span class="landing-route-dot"></span> Your next chapter is out there</div>
     </main>
+  </section>
 
-    <footer>
-        Built with FastAPI, LangGraph, Groq, PostgreSQL, Tavily and AviationStack
-    </footer>
+  <div id="chatView" class="app-shell hidden">
+    <button id="sidebarOverlay" class="sidebar-overlay" type="button" aria-label="Close navigation"></button>
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <a class="wordmark" href="/" data-nav="landing" aria-label="TripMate home">
+        <span class="wordmark-icon"><svg class="icon"><use href="#icon-spark"></use></svg></span>
+        <span>TripMate<span class="wordmark-period">.</span></span>
+      </a>
 
-    <!-- Markdown Renderer -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+      <nav class="primary-nav">
+        <button class="nav-link" type="button" data-nav="landing">
+          <svg class="icon"><use href="#icon-home"></use></svg><span>Home</span>
+        </button>
+        <button class="nav-link" type="button" data-nav="chats">
+          <svg class="icon"><use href="#icon-chat"></use></svg><span>Chats</span>
+        </button>
+        <button class="nav-link" type="button" data-nav="trips">
+          <svg class="icon"><use href="#icon-bag"></use></svg><span>Trips</span>
+        </button>
+        <button class="nav-link" type="button" data-nav="agents">
+          <svg class="icon"><use href="#icon-users"></use></svg><span>Agents</span>
+        </button>
+        <button class="nav-link" type="button" data-nav="explore">
+          <svg class="icon"><use href="#icon-explore"></use></svg><span>Explore</span>
+        </button>
+        <button class="nav-link" type="button" data-nav="saved">
+          <svg class="icon"><use href="#icon-bookmark"></use></svg><span>Saved</span>
+        </button>
+      </nav>
 
-    <!-- PDF Download Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">Your next great trip starts here.</div>
+        <button id="newTripBtn" class="new-trip-button" type="button">
+          <svg class="icon"><use href="#icon-plus"></use></svg>
+          <span>New trip</span>
+        </button>
+      </div>
+    </aside>
 
-    <!-- Your Custom JS -->
-    <script src="/static/script.js"></script>
+    <div class="main-shell">
+      <header id="workspaceTopbar" class="topbar">
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          <svg class="icon"><use href="#icon-menu"></use></svg>
+        </button>
+        <nav class="category-nav" aria-label="Trip categories">
+          <button class="category-pill stays" type="button" data-category="stays" data-sample="Find great places to stay for my trip to ">
+            <svg class="icon"><use href="#icon-bed"></use></svg><span>Stays</span>
+          </button>
+          <button class="category-pill flights" type="button" data-category="flights" data-sample="Help me find flight options for a trip to ">
+            <svg class="icon"><use href="#icon-plane"></use></svg><span>Flights</span>
+          </button>
+          <button class="category-pill weather" type="button" data-category="weather" data-sample="Check the weather and what I should pack for ">
+            <svg class="icon"><use href="#icon-sun"></use></svg><span>Weather</span>
+          </button>
+          <button class="category-pill budget" type="button" data-category="budget" data-sample="Plan a trip to that stays under my budget of ">
+            <svg class="icon"><use href="#icon-wallet"></use></svg><span>Budget</span>
+          </button>
+          <button class="category-pill trips" type="button" data-category="trips" data-sample="Plan a complete trip to ">
+            <svg class="icon"><use href="#icon-compass"></use></svg><span>Trips</span>
+          </button>
+        </nav>
+      </header>
 
+      <main id="mainWorkspace" class="workspace" tabindex="0" aria-label="Chat workspace">
+        <section id="welcomeSection" class="welcome-section">
+          <h1>Where are we going next?</h1>
+        </section>
+
+        <section id="resultSection" class="results-section hidden" aria-label="Trip results">
+          <details id="executionTrace" class="execution-trace hidden" open>
+            <summary class="trace-summary">
+              <span class="trace-summary-icon"><svg class="icon"><use href="#icon-compass"></use></svg></span>
+              <span class="trace-summary-copy">
+                <strong>Agent thinking &amp; execution steps</strong>
+                <small id="traceSubtitle">Waiting for the workflow</small>
+              </span>
+              <span id="traceStatus" class="trace-status running">Running…</span>
+              <svg class="icon trace-chevron"><use href="#icon-arrow"></use></svg>
+            </summary>
+            <ol id="executionSteps" class="execution-steps"></ol>
+            <details id="traceContext" class="trace-context hidden">
+              <summary>Supervisor reasoning &amp; trip constraints</summary>
+              <p id="traceReasoning" class="trace-reasoning"></p>
+              <div id="traceConstraints" class="trip-meta"></div>
+            </details>
+          </details>
+
+          <div id="resultsContent" class="results-content hidden">
+            <div class="results-heading">
+              <div>
+                <p class="eyebrow">Made for your journey</p>
+                <h2 id="resultTitle">Your trip plan</h2>
+              </div>
+              <div class="result-actions">
+                <button id="saveTripBtn" class="text-action" type="button">
+                  <svg class="icon"><use href="#icon-bookmark"></use></svg><span>Save</span>
+                </button>
+                <button class="text-action copy-btn" type="button">Copy</button>
+                <button class="text-action download-btn" type="button">Download</button>
+              </div>
+            </div>
+            <p id="threadInfo" class="thread-info"></p>
+
+            <article id="finalPlanCard" class="result-card final-plan-card hidden">
+              <div class="result-card-heading"><span class="result-card-icon trips"><svg class="icon"><use href="#icon-compass"></use></svg></span><h3 id="planCardTitle">Trip plan</h3></div>
+              <div id="finalPlanContent" class="markdown-content"></div>
+            </article>
+
+            <section id="approvalSection" class="approval-card hidden" aria-labelledby="approvalTitle">
+              <div class="approval-mark"><svg class="icon"><use href="#icon-spark"></use></svg></div>
+              <div class="approval-main">
+                <p class="eyebrow">Human review</p>
+                <h3 id="approvalTitle">Review &amp; Approve Itinerary</h3>
+                <p id="approvalRequest" class="approval-copy">Review the draft and approve it, or tell us what you would like changed.</p>
+                <div id="approvalPreview" class="approval-preview"></div>
+                <label class="sr-only" for="approvalFeedback">Feedback on your itinerary</label>
+                <textarea id="approvalFeedback" class="feedback-input" placeholder="Want any changes? e.g., cheaper hotel, fewer stops..."></textarea>
+                <div class="approval-actions">
+                  <button id="approveBtn" class="primary-button approve-button" type="button">Approve Plan</button>
+                  <button id="reviseBtn" class="outline-button" type="button">Request Changes</button>
+                </div>
+              </div>
+            </section>
+
+            <details id="agentResearch" class="agent-research hidden">
+              <summary>
+                <span>View specialist research</span>
+                <small>Flights, stays, weather, and budget details</small>
+              </summary>
+              <div class="specialist-grid">
+                <article id="flightCard" class="result-card specialist-card hidden">
+                  <div class="result-card-heading"><span class="result-card-icon flights"><svg class="icon"><use href="#icon-plane"></use></svg></span><h3>Flights</h3></div>
+                  <div id="flightResult" class="markdown-content"></div>
+                </article>
+                <article id="hotelCard" class="result-card specialist-card hidden">
+                  <div class="result-card-heading"><span class="result-card-icon stays"><svg class="icon"><use href="#icon-bed"></use></svg></span><h3>Stays</h3></div>
+                  <div id="hotelResult" class="markdown-content"></div>
+                </article>
+                <article id="weatherCard" class="result-card specialist-card hidden">
+                  <div class="result-card-heading"><span class="result-card-icon weather"><svg class="icon"><use href="#icon-sun"></use></svg></span><h3>Weather</h3></div>
+                  <div id="weatherResult" class="markdown-content"></div>
+                </article>
+                <article id="budgetCard" class="result-card specialist-card hidden">
+                  <div class="result-card-heading"><span class="result-card-icon budget"><svg class="icon"><use href="#icon-wallet"></use></svg></span><h3>Budget</h3></div>
+                  <div id="budgetResult" class="markdown-content"></div>
+                </article>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section id="savedSection" class="saved-section hidden" aria-live="polite">
+          <div class="saved-card">
+            <p class="eyebrow">Your saved plans</p>
+            <h2>Trips to come back to</h2>
+            <div id="savedContent"></div>
+          </div>
+        </section>
+
+        <section id="errorBox" class="error-box hidden" role="alert"></section>
+        <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+      </main>
+
+      <section id="agentsPage" class="agents-page hidden" aria-labelledby="agentsPageTitle">
+        <div class="agents-page-header">
+          <div>
+            <p class="eyebrow">Your travel team</p>
+            <h1 id="agentsPageTitle">Meet the agents behind your trip.</h1>
+            <p>Each specialist takes care of one part of your plan, with a supervisor bringing it all together.</p>
+          </div>
+          <button id="agentsBackToChat" class="outline-button" type="button">Back to chat</button>
+        </div>
+        <div class="agents-grid">
+          <article class="agent-info-card agent-supervisor">
+            <span class="agent-info-icon"><svg class="icon"><use href="#icon-spark"></use></svg></span>
+            <p class="agent-card-label">Orchestration</p>
+            <h2>Supervisor Agent</h2>
+            <p>Checks whether a request is travel-related, extracts trip constraints, and dynamically routes work to the right specialists.</p>
+          </article>
+          <article class="agent-info-card agent-flights">
+            <span class="agent-info-icon"><svg class="icon"><use href="#icon-plane"></use></svg></span>
+            <p class="agent-card-label">Getting there</p>
+            <h2>Flight Agent</h2>
+            <p>Researches flights, routes, airport guidance, and live flight status when data is available.</p>
+          </article>
+          <article class="agent-info-card agent-hotels">
+            <span class="agent-info-icon"><svg class="icon"><use href="#icon-bed"></use></svg></span>
+            <p class="agent-card-label">Where to stay</p>
+            <h2>Hotel Agent</h2>
+            <p>Finds stay options and useful neighborhoods to help you choose where to base your trip.</p>
+          </article>
+          <article class="agent-info-card agent-weather">
+            <span class="agent-info-icon"><svg class="icon"><use href="#icon-sun"></use></svg></span>
+            <p class="agent-card-label">What to expect</p>
+            <h2>Weather Agent</h2>
+            <p>Checks forecasts and seasonal conditions, then offers practical packing and weather advice.</p>
+          </article>
+          <article class="agent-info-card agent-budget">
+            <span class="agent-info-icon"><svg class="icon"><use href="#icon-wallet"></use></svg></span>
+            <p class="agent-card-label">Making it work</p>
+            <h2>Budget Agent</h2>
+            <p>Breaks down likely costs, checks affordability, and points out budget risks and savings.</p>
+          </article>
+          <article class="agent-info-card agent-itinerary">
+            <span class="agent-info-icon"><svg class="icon"><use href="#icon-compass"></use></svg></span>
+            <p class="agent-card-label">The full journey</p>
+            <h2>Itinerary Agent</h2>
+            <p>Synthesizes the research into a practical, day-by-day trip plan tailored to your constraints.</p>
+          </article>
+          <article class="agent-info-card agent-approval">
+            <span class="agent-info-icon"><svg class="icon"><use href="#icon-chat"></use></svg></span>
+            <p class="agent-card-label">Your say matters</p>
+            <h2>Human Approval (HITL)</h2>
+            <p>Pauses for your confirmation or revision feedback before the final plan is prepared.</p>
+          </article>
+        </div>
+      </section>
+
+      <div id="composerDock" class="composer-dock">
+        <form id="composerForm" class="composer">
+          <label class="sr-only" for="userInput">Describe your trip</label>
+          <textarea id="userInput" rows="1" placeholder="Ask TripMate..." autocomplete="off"></textarea>
+          <div class="composer-toolbar">
+            <div class="composer-tools">
+              <button id="constraintToggle" class="round-tool" type="button" aria-label="Add a trip detail" aria-expanded="false">
+                <svg class="icon"><use href="#icon-plus"></use></svg>
+              </button>
+              <span class="composer-hint">Add a detail or just start typing</span>
+              <div id="constraintMenu" class="constraint-menu hidden" role="group" aria-label="Quick trip details">
+                <button type="button" data-insert="Budget: ">Budget</button>
+                <button type="button" data-insert=" for  days">Days</button>
+                <button type="button" data-insert=" from ">Origin</button>
+              </div>
+            </div>
+            <button id="sendBtn" class="send-button" type="submit" aria-label="Send travel request">
+              <span id="btnText">Send</span>
+              <svg class="icon send-icon"><use href="#icon-arrow"></use></svg>
+              <span id="btnLoader" class="loader hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+        <p class="composer-disclaimer">TripMate can make mistakes. Check important travel details before you book.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="/static/script.js"></script>
 </body>
 </html>
